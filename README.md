@@ -1,35 +1,41 @@
 # Cal State Fullerton Public Administration and Political Science Honor Societies Website
 
-This repository contains the official website for two honor societies at Cal State Fullerton. As the faculty advisor for these societies, I've developed this site to provide essential information and resources for current and prospective members.
+This repository contains csuf.club, the portal for two honor societies at Cal State Fullerton: Pi Alpha Alpha (public administration) and Pi Sigma Alpha (political science). As the faculty advisor, I've developed this site so students can find the society that fits their studies and get to its application.
 
 ## Features
 
-- **Membership Information**: Details about how to become a member and the benefits of joining.
-- **Qualifications**: Criteria for joining the honor societies.
-- **Resources**: Useful resources for members and those interested in the fields of Public Administration and Political Science.
-- **Scholarship**: Information about scholarship opportunities available to members.
-- **Application Form**: Integrated with Formspree and reCaptcha for secure and efficient form submissions.
+- **Choose your society**: one card per society with who it's for, eligibility at a glance, the membership fee, and links to its site and application.
+- **Shared look**: the same header, footer and styles as paa.csuf.club and psa.csuf.club.
 
 ## Technologies Used
 
-- **HTML & CSS**: Core technologies for structuring and styling the website.
-- **Bootstrap**: The site uses the latest Bootstrap framework for responsive design and modern styling.
-- **Formspree & reCaptcha**: For secure form submissions and spam prevention.
+- **Jekyll**: GitHub Pages builds the site from `main` with Jekyll, using the templates in `_layouts/` and `_includes/`. There is no build workflow in this repository; Pages builds it on every push.
+- **HTML & CSS**: Plain CSS in `assets/css/site.css`, using the [CSUF web colors](https://brand.fullerton.edu/colors/), with dark mode and reduced-motion support. No Bootstrap, icon fonts or JavaScript.
 
-## Notes
+## Updating
 
-- Users who fork or clone the repository should use their own Formspree API key, reCaptcha site key, and secret key. The current keys are only for demonstration purposes and will be deactivated in the future.
-- The site is currently hosted on GitHub Pages. Users who fork or clone the repository should host the site on their own server.
-- The site is currently optimized for desktop and mobile devices. Users who fork or clone the repository should test the site on other devices and browsers.
-- The site is currently optimized for the latest version of Chrome. Users who fork or clone the repository should test the site on other browsers.
+- **Eligibility and fees** on the society cards are in `index.html`. When either society changes its requirements or dues, update its card here and on its own site.
+- **Deadlines and banquet dates** live on each society's site (`_data/cycle.yml` in honors-paa and honors-psa), not here.
+- **The site contact** (privacy contact and copyright) is in `_config.yml`.
 
 ## Getting Started
 
 1. Clone the repository:
    ```bash
    git clone https://github.com/dadams-AU/honors.git
+   cd honors
    ```
-2. Open `index.html` in your preferred browser to view the website.
+2. Install Jekyll 3.10 (the version GitHub Pages uses) and preview the site:
+   ```bash
+   gem install jekyll -v 3.10.0 kramdown-parser-gfm webrick
+   jekyll serve
+   ```
+   Then open http://localhost:4000.
+3. To run the accessibility checks, build the site, then:
+   ```bash
+   npm install
+   node test-accessibility.js
+   ```
 
 ## Contribution
 
