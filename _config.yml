@@ -1,0 +1,30 @@
+# Site settings for csuf.club, the portal for CSUF's political science
+# and public administration honor societies. GitHub Pages builds it with
+# Jekyll. Each society keeps its own deadlines on its own site.
+title: POSC Honor Societies
+description: >-
+  Cal State Fullerton's Pi Sigma Alpha and Pi Alpha Alpha honor societies
+  for political science and public administration students.
+url: https://csuf.club
+baseurl: ""
+lang: en
+logo: /images/CalStateFullerton-color-R.png
+logo_alt: Cal State Fullerton
+# Who maintains the site. Used for the privacy contact and the copyright line.
+site_contact:
+  name: David P. Adams
+  email: dpadams@fullerton.edu
+  url: https://dadams.io
+
+markdown: kramdown
+exclude:
+  - README.md
+  - WARP.md
+  - ACCESSIBILITY-REPORT.md
+  - LICENSE
+  - package.json
+  - package-lock.json
+  - test-accessibility.js
+  - node_modules
+  - Gemfile
+  - Gemfile.lock
